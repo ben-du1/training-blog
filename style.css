@@ -75,7 +75,7 @@ footer {
     padding: 1.25rem 1.5rem;
     border: 2px solid rgba(255, 255, 255, 0.6);
     border-radius: 8px;
-    margin: 0 0 1.5rem;
+    margin: 0; /* spacing between cards now comes from the grid gap on <main> */
     background: rgba(0, 0, 0, 0.25);
 }
 
@@ -159,6 +159,133 @@ p {
     gap: 0.5rem 1.5rem;
 }
 
+/* ---------- Page layout (CSS Grid) ----------
+   Every page stacks its sections in a one-column grid. */
+main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Homepage: named areas put About and Contact side by side above
+   the full-width post listing once the screen is wide enough. */
+@media (min-width: 48rem) {
+    .home-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "about   contact"
+            "posts   posts";
+    }
+
+    #about   { grid-area: about; }
+    #contact { grid-area: contact; }
+    #posts   { grid-area: posts; }
+}
+
+/* ---------- Gallery (CSS Grid) ----------
+   Mobile: 2 columns, rows sized by grid-auto-rows.
+   Desktop: an explicit 4 x 3 grid. Featured, wide and tall tiles span
+   several tracks, and grid-auto-flow: dense backfills the holes. */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 13rem;
+    grid-auto-flow: dense;
+    gap: 1rem;
+}
+
+@media (min-width: 48rem) {
+    .gallery {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: repeat(3, 13rem);
+        gap: 1.25rem;
+    }
+}
+
+.tile--featured {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.tile--wide {
+    grid-column: span 2;
+}
+
+.tile--tall {
+    grid-row: span 2;
+}
+
+/* Each tile is itself a small grid: the content takes the leftover
+   height (1fr) and the caption sizes to its text (auto). */
+.tile {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s;
+}
+
+.tile:hover {
+    transform: rotate(-1.5deg) scale(1.02);
+}
+
+.tile figcaption {
+    padding: 0.5rem 0.75rem;
+    background: rgba(0, 0, 0, 0.55);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* CSS-drawn thermal receipt */
+.receipt-paper {
+    padding: 0.75rem;
+    overflow: hidden;
+    background: #fbfbf4;
+    color: #222;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.receipt-store {
+    padding-bottom: 0.4rem;
+    border-bottom: 1px dashed #888;
+    margin-bottom: 0.4rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.receipt-paper ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.receipt-paper li,
+.receipt-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.receipt-total {
+    padding-top: 0.4rem;
+    border-top: 1px dashed #888;
+    margin-top: 0.4rem;
+    font-weight: bold;
+}
+
 /* ---------- Footer (Flexbox) ---------- */
 .site-footer {
     display: flex;
@@ -169,4 +296,9 @@ p {
     padding: 1rem 0;
     border-top: 1px solid rgba(255, 255, 255, 0.5);
     margin-bottom: 1rem;
+}
+
+/* Units like µg must not be uppercased (µ -> M would mean milligrams) */
+.no-caps {
+    text-transform: none;
 }
