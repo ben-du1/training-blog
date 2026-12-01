@@ -7,28 +7,49 @@
     <link href="style.css" rel="stylesheet">
 </head>
 <body>
-    <header>
+    <header class="site-header">
         <h1><a href="index.html">Ben's Amazing Blog</a></h1>
+        <nav class="site-nav">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="index.html#posts">Posts</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
     </header>
     <main>
-        <section class="card">
+        <section class="card" id="about">
             <h2>About Me</h2>
             <p>Hi my name is Ben and I'm scared of touching reciepts.</p>
         </section>
-        <section class="card">
+        <section class="card" id="posts">
             <h2>Blog Posts</h2>
-            <a href="posts/post1.html">Why Touching Reciepts is Bad</a>
-            <a href="posts/post2.html">My Personal Experience With Reciepts</a>
+            <ul class="post-list">
+                <li>
+                    <a href="posts/post1.html">
+                        <span class="post-title">Why Touching Reciepts is Bad</span>
+                        <span class="post-excerpt">You paid for your groceries. But at what cost to your endocrine system?</span>
+                        <span class="post-more">Read post &rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="posts/post2.html">
+                        <span class="post-title">My Personal Experience With Reciepts</span>
+                        <span class="post-excerpt">I used to touch receipts. I am not proud of it.</span>
+                        <span class="post-more">Read post &rarr;</span>
+                    </a>
+                </li>
+            </ul>
         </section>
-        <section class="card">
+        <section class="card" id="contact">
             <h2>Contact</h2>
-            <a href="https://google.com" target="_blank">Join the Anti-Reciept Mailing List</a>
-            <a>Call Me: 888-888-8888 (Text and Data Rates May Apply)</a>
+            <div class="contact-links">
+                <a href="https://google.com" target="_blank">Join the Anti-Reciept Mailing List</a>
+                <a href="tel:8888888888">Call Me: 888-888-8888 (Text and Data Rates May Apply)</a>
+            </div>
         </section>
     </main>
-    <footer>
+    <footer class="site-footer">
         <i>© 2026 Ben Du</i>
+        <a href="#">Back to top &uarr;</a>
     </footer>
-    
 </body>
 </html>

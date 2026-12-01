@@ -30,14 +30,43 @@ footer {
     margin: 0 auto;
 }
 
-header {
+/* ---------- Header + nav (Flexbox) ----------
+   Title on the left, nav on the right; wraps under the title on
+   narrow screens instead of overflowing. */
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
     padding: 1.5rem 0 1rem;
     border-bottom: 3px double rgba(255, 255, 255, 0.7);
     margin-bottom: 1.5rem;
 }
 
-header h1 {
+.site-header h1 {
     margin: 0;
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.site-nav a {
+    padding: 0.3rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible,
+.site-nav a[aria-current="page"] {
+    background: white;
+    color: #c00;
 }
 
 /* ---------- Cards ----------
@@ -70,7 +99,73 @@ p {
     white-space: pre-wrap;
 }
 
-footer {
+/* ---------- Post listing (Flexbox) ----------
+   Cards share a row on wide screens (flex: 1 1 15rem) and wrap
+   to one per line once there isn't room for two 15rem cards. */
+.post-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.post-list li {
+    flex: 1 1 15rem;
+}
+
+.post-list a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    width: auto;
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    text-decoration: none;
+    transition: background 0.15s, transform 0.15s;
+}
+
+.post-list a:hover,
+.post-list a:focus-visible {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.post-title {
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+.post-excerpt {
+    opacity: 0.9;
+}
+
+.post-more {
+    margin-top: auto; /* pushes the link to the bottom of equal-height cards */
+    text-decoration: underline;
+}
+
+/* ---------- Contact links (Flexbox) ---------- */
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+}
+
+/* ---------- Footer (Flexbox) ---------- */
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
     padding: 1rem 0;
     border-top: 1px solid rgba(255, 255, 255, 0.5);
     margin-bottom: 1rem;
