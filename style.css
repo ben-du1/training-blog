@@ -1,33 +1,77 @@
+/* ---------- Box model reset ----------
+   border-box makes width/height include padding and border,
+   so a card set to 100% wide never overflows its parent. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
-    font-family:'Times New Roman', Times, serif;
-    background:linear-gradient(rgba(255, 0, 0, 0.55), rgba(255, 0, 0, 0.55)), 
-    url('bg.avif');
+    margin: 0;
+    padding: 0 1rem;
+    font-family: 'Times New Roman', Times, serif;
+    line-height: 1.5;
+    color: white;
+    background: linear-gradient(rgba(255, 0, 0, 0.55), rgba(255, 0, 0, 0.55)),
+        url('bg.avif');
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
     background-attachment: fixed;
-    color:white;
-    width:30%;
-    margin:auto;
 }
 
+/* Content column: grows with the screen up to a readable max width,
+   replacing the old fixed width: 30% that was unreadable on phones. */
+header,
+main,
 footer {
-    margin-bottom: 1rem;
+    max-width: 48rem;
+    margin: 0 auto;
 }
 
+header {
+    padding: 1.5rem 0 1rem;
+    border-bottom: 3px double rgba(255, 255, 255, 0.7);
+    margin-bottom: 1.5rem;
+}
+
+header h1 {
+    margin: 0;
+}
+
+/* ---------- Cards ----------
+   content -> padding -> border -> margin, all explicit. */
+.card {
+    padding: 1.25rem 1.5rem;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    margin: 0 0 1.5rem;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.card h2 {
+    margin: 0 0 0.75rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
 
 a {
-    display:block;
-    color:white;
-    width:fit-content;
-}
-
-h2 {
-    margin-bottom: 0;
+    display: block;
+    width: fit-content;
+    color: white;
 }
 
 p {
     margin: 0;
-    white-space:pre-wrap;
 }
 
+.post-body {
+    white-space: pre-wrap;
+}
+
+footer {
+    padding: 1rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    margin-bottom: 1rem;
+}
